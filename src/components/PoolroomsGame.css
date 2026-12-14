@@ -1,0 +1,408 @@
+.poolrooms-loading {
+  display: grid;
+  min-height: 560px;
+  place-items: center;
+  background: #101c20;
+  color: #d6efeb;
+  font-weight: 700;
+}
+
+.poolrooms-game {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: max(560px, calc(100vh - 150px));
+  max-height: 1000px;
+  overflow: hidden;
+  background: #101c20;
+  color: #e9f2ee;
+  font-family: var(--font-body);
+}
+
+.poolrooms-canvas,
+.poolrooms-vignette {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.poolrooms-canvas {
+  outline: 0;
+  touch-action: none;
+}
+
+.poolrooms-vignette {
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 15, 19, .62), transparent 22%, transparent 73%, rgba(3, 9, 12, .5)),
+    radial-gradient(ellipse at center, transparent 40%, rgba(3, 9, 12, .45) 100%);
+}
+
+.poolrooms-hud,
+.poolrooms-footer,
+.poolrooms-status,
+.poolrooms-aim-readout,
+.poolrooms-crosshair,
+.poolrooms-toast {
+  position: absolute;
+  z-index: 2;
+}
+
+.poolrooms-hud {
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px clamp(18px, 4vw, 48px);
+  border-bottom: 1px solid rgba(200, 239, 238, .16);
+  background: linear-gradient(180deg, rgba(5, 15, 19, .76), rgba(5, 15, 19, .28));
+  letter-spacing: .14em;
+}
+
+.poolrooms-hud > div:first-child {
+  display: grid;
+  gap: 5px;
+}
+
+.poolrooms-hud strong {
+  color: #e9f4ed;
+  font-family: var(--font-heading);
+  font-size: .82rem;
+  font-weight: 800;
+}
+
+.poolrooms-subtitle,
+.poolrooms-kicker {
+  color: #92bdba;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .22em;
+}
+
+.poolrooms-inventory {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #d6efeb;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.poolrooms-inventory button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(210, 240, 233, .35);
+  border-radius: 50%;
+  background: rgba(8, 24, 28, .62);
+  color: #e9f4ed;
+  font: inherit;
+  cursor: pointer;
+}
+
+.poolrooms-crosshair {
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.poolrooms-crosshair i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #eafffa;
+  box-shadow: 0 0 6px rgba(184, 255, 247, .85);
+}
+
+.poolrooms-crosshair i + i {
+  width: 11px;
+  height: 11px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(224, 255, 248, .5);
+  background: transparent;
+}
+
+.poolrooms-crosshair.is-aiming i + i {
+  width: 18px;
+  height: 18px;
+  border-color: #ffcf82;
+}
+
+.poolrooms-status {
+  bottom: 56px;
+  left: clamp(18px, 4vw, 48px);
+  display: grid;
+  gap: 6px;
+  text-shadow: 0 2px 12px #071013;
+}
+
+.poolrooms-status > span {
+  color: #c4e3db;
+  font-size: .7rem;
+  font-weight: 900;
+  letter-spacing: .18em;
+}
+
+.poolrooms-status > span.is-danger {
+  color: #ff746b;
+  animation: poolrooms-danger 1s ease-in-out infinite alternate;
+}
+
+.poolrooms-status small,
+.poolrooms-aim-readout {
+  color: rgba(229, 244, 237, .78);
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.poolrooms-aim-readout {
+  right: clamp(18px, 4vw, 48px);
+  bottom: 58px;
+  color: #ffddb0;
+  text-shadow: 0 2px 12px #071013;
+}
+
+.poolrooms-toast {
+  top: 86px;
+  left: 50%;
+  max-width: min(90%, 520px);
+  padding: 11px 18px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(196, 238, 226, .2);
+  border-radius: 4px;
+  background: rgba(8, 21, 24, .8);
+  color: #e5f2e9;
+  font-size: .76rem;
+  letter-spacing: .06em;
+  text-align: center;
+}
+
+.poolrooms-footer {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px clamp(18px, 4vw, 48px);
+  background: rgba(5, 14, 17, .72);
+  color: rgba(218, 237, 228, .67);
+  font-size: .56rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.poolrooms-footer b {
+  color: #70a9a9;
+  padding: 0 4px;
+}
+
+.poolrooms-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 72px 20px 52px;
+  background: rgba(4, 12, 15, .55);
+  backdrop-filter: blur(3px);
+}
+
+.poolrooms-card {
+  border: 1px solid rgba(187, 230, 220, .2);
+  background:
+    linear-gradient(145deg, rgba(17, 40, 43, .95), rgba(7, 17, 22, .97)),
+    #101f22;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, .55);
+}
+
+.poolrooms-title-card {
+  width: min(740px, 100%);
+  padding: clamp(28px, 6vw, 62px);
+}
+
+.poolrooms-title-card h1 {
+  margin: 18px 0 15px;
+  color: #ecf4e9;
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 8vw, 5.7rem);
+  font-weight: 900;
+  letter-spacing: -.055em;
+  line-height: .87;
+}
+
+.poolrooms-title-card h1 em {
+  color: #79b7ae;
+  font-style: normal;
+}
+
+.poolrooms-title-card p,
+.poolrooms-small-card p {
+  max-width: 470px;
+  margin-bottom: 25px;
+  color: #b7c9c0;
+  font-size: .98rem;
+  line-height: 1.65;
+}
+
+.poolrooms-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.poolrooms-primary,
+.poolrooms-secondary {
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: .72rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  cursor: pointer;
+  transition: filter .2s ease, transform .2s ease, border-color .2s ease;
+}
+
+.poolrooms-primary:hover,
+.poolrooms-secondary:hover {
+  filter: brightness(1.13);
+  transform: translateY(-1px);
+}
+
+.poolrooms-primary {
+  background: #b7d8c6;
+  color: #132521;
+}
+
+.poolrooms-secondary {
+  border-color: rgba(195, 228, 219, .28);
+  background: rgba(12, 28, 31, .75);
+  color: #d7e8df;
+}
+
+.poolrooms-tutorial {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 15px;
+}
+
+.poolrooms-tutorial span {
+  padding: 8px 9px;
+  border: 1px solid rgba(165, 208, 198, .18);
+  background: rgba(155, 201, 191, .06);
+  color: #b8d5ca;
+  font-size: .55rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.poolrooms-title-card > small {
+  color: #718b85;
+  font-size: .72rem;
+}
+
+.poolrooms-small-card {
+  display: flex;
+  width: min(400px, 100%);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: clamp(26px, 5vw, 42px);
+}
+
+.poolrooms-small-card h2 {
+  margin: 4px 0 10px;
+  color: #edf5e9;
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 7vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: -.04em;
+}
+
+.poolrooms-small-card label {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: #b6d4ca;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.poolrooms-small-card input {
+  width: 100%;
+  accent-color: #83b9aa;
+}
+
+.poolrooms-settings-overlay {
+  z-index: 5;
+  background: rgba(3, 8, 11, .8);
+}
+
+.poolrooms-jumpscare {
+  background: rgba(44, 3, 9, .88);
+  animation: poolrooms-flash .18s steps(2, end) 4;
+}
+
+@keyframes poolrooms-danger {
+  to { opacity: .42; }
+}
+
+@keyframes poolrooms-flash {
+  50% { background: rgba(118, 7, 14, .92); }
+}
+
+@media (max-width: 650px) {
+  .poolrooms-game {
+    height: calc(100vh - 130px);
+    min-height: 540px;
+  }
+
+  .poolrooms-hud {
+    padding: 13px 15px;
+  }
+
+  .poolrooms-footer {
+    flex-direction: column;
+    gap: 5px;
+    padding: 9px 15px;
+    font-size: .52rem;
+  }
+
+  .poolrooms-status {
+    bottom: 65px;
+    left: 15px;
+  }
+
+  .poolrooms-aim-readout {
+    right: 15px;
+    bottom: 67px;
+  }
+
+  .poolrooms-tutorial {
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .poolrooms-tutorial span {
+    font-size: .5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poolrooms-status > span.is-danger,
+  .poolrooms-jumpscare {
+    animation: none;
+  }
+}

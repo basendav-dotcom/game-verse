@@ -67,9 +67,10 @@ body {
   height: 100%;
   z-index: -1;
   background:
+    linear-gradient(rgba(10, 14, 26, 0.48), rgba(10, 14, 26, 0.48)),
     radial-gradient(ellipse at 20% 50%, rgba(74, 140, 199, 0.08) 0%, transparent 50%),
     radial-gradient(ellipse at 80% 20%, rgba(168, 85, 247, 0.06) 0%, transparent 50%),
-    var(--color-navy-950);
+    var(--wallpaper-image) center / cover no-repeat;
 }
 
 /* ─── Navbar ─── */
@@ -221,6 +222,108 @@ body {
 .game-tile:hover .play-icon {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
+}
+
+/* ─── Backrooms Game Wall ─── */
+.game-wall-header {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 24px 24px;
+  text-align: center;
+  background: rgba(57, 52, 25, 0.58);
+  border: 1px solid rgba(226, 211, 121, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.game-wall-header h1.gradient-text {
+  background-image: linear-gradient(135deg, #fff4ad, #e6d36d, #f8eab0);
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+
+.game-wall-header p {
+  color: #eee5bb !important;
+  margin-bottom: 24px;
+}
+
+.game-wall-page .search-input {
+  border-color: rgba(226, 211, 121, 0.4);
+  background: rgba(28, 27, 16, 0.78);
+}
+
+.game-wall-page .search-input:focus {
+  border-color: #e6d36d;
+  box-shadow: 0 0 20px rgba(230, 211, 109, 0.22);
+  background: rgba(28, 27, 16, 0.92);
+}
+
+.game-wall-page .search-input::placeholder,
+.game-wall-page .search-icon {
+  color: #c6bd8b;
+}
+
+.game-wall-page .game-grid {
+  padding: 20px;
+}
+
+.game-section {
+  width: 100%;
+  max-width: 1400px;
+  margin: 8px auto 28px;
+}
+
+.game-section-title {
+  margin: 0 20px 4px;
+  color: #fff4c2;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  letter-spacing: 0.12em;
+  text-align: left;
+}
+
+.popular-games-section {
+  padding-top: 8px;
+}
+
+.game-wall-page .game-tile {
+  border: 1px solid rgba(226, 211, 121, 0.36);
+  border-radius: 10px;
+  box-shadow: 0 6px 22px rgba(24, 21, 10, 0.48);
+}
+
+.game-wall-page .game-tile:hover {
+  box-shadow: 0 10px 32px rgba(24, 21, 10, 0.58), 0 0 0 2px #e6d36d;
+}
+
+.game-wall-page .game-tile-overlay {
+  opacity: 1;
+  background: linear-gradient(to top, rgba(35, 33, 17, 0.92) 0%, rgba(35, 33, 17, 0.14) 58%, transparent 100%);
+}
+
+.game-wall-page .game-tile-title {
+  color: #fff4c2;
+  text-shadow: 0 2px 6px rgba(20, 18, 8, 0.95);
+  transform: translateY(0);
+}
+
+.game-wall-page .play-icon {
+  color: #29250f;
+  background: #e6d36d;
+  box-shadow: 0 0 22px rgba(230, 211, 109, 0.48);
+}
+
+@media (max-width: 768px) {
+  .game-wall-header {
+    margin: 0 12px;
+    padding: 26px 16px 20px;
+  }
+
+  .game-wall-page .game-grid {
+    padding: 12px;
+  }
 }
 
 /* ─── Loading Spinner ─── */
@@ -620,12 +723,13 @@ body {
   border-color: var(--color-cyan-400);
 }
 
-/* ─── The Yellow Halls ─── */
+/* ─── Exit the Backrooms ─── */
 .monster-game {
   position: relative;
-  width: 100%;
+  width: min(100%, 1280px);
   height: 100%;
-  min-height: 380px;
+  min-height: 520px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   background: #100d07;
@@ -646,6 +750,18 @@ body {
   letter-spacing: 0.09em;
 }
 
+.monster-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.monster-room-label {
+  color: #87dcf5;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
 .monster-game-title {
   color: #f0d66c;
   font-family: var(--font-heading);
@@ -659,10 +775,54 @@ body {
   font-weight: 700;
 }
 
+.monster-stamina {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  z-index: 1;
+  display: flex;
+  width: min(330px, calc(100% - 36px));
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 230, 147, 0.3);
+  border-radius: 999px;
+  background: rgba(23, 19, 7, 0.86);
+  color: #c9bd8f;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.monster-stamina-track {
+  height: 9px;
+  flex: 1;
+  overflow: hidden;
+  border: 1px solid rgba(255, 230, 147, 0.28);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.monster-stamina-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #9b8b43, #e6d578);
+  transition: width 100ms linear;
+}
+
+.monster-cans-count {
+  flex: 0 0 auto;
+  color: #f8edc5;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
 .monster-viewport {
   position: relative;
   flex: 1 1 auto;
-  min-height: 300px;
+  min-height: 440px;
   overflow: hidden;
   background: #493a11;
   touch-action: none;
@@ -683,6 +843,7 @@ body {
   display: grid;
   place-items: center;
   padding: 24px;
+  overflow-y: auto;
   background: rgba(10, 8, 4, 0.78);
   backdrop-filter: blur(5px);
 }
@@ -744,6 +905,94 @@ body {
   color: #968b67;
   font-size: 0.78rem;
   line-height: 1.5;
+}
+
+.monster-online-options,
+.monster-room-panel {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.monster-online-options > .btn-primary,
+.monster-online-options > .btn-secondary,
+.monster-room-panel > .btn-primary,
+.monster-room-panel > .btn-secondary {
+  justify-content: center;
+  text-align: center;
+}
+
+.monster-online-divider {
+  margin: 4px 0;
+  color: #a99d74;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+.monster-join-form {
+  display: flex;
+  gap: 8px;
+}
+
+.monster-join-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid rgba(255, 230, 147, 0.25);
+  border-radius: 8px;
+  background: #0e0c06;
+  color: #fff8de;
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.monster-room-code {
+  color: #f0d66c;
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+.monster-player-list {
+  display: grid;
+  gap: 6px;
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.monster-player-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 230, 147, 0.14);
+  border-radius: 8px;
+  color: #e6d9aa;
+  font-size: 0.76rem;
+}
+
+.monster-player-list li span:last-child {
+  color: #a99d74;
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.monster-config-hint,
+.monster-online-error {
+  color: #c9bd8f;
+  line-height: 1.45;
+}
+
+.monster-online-error {
+  color: #ff9a86;
 }
 
 .monster-end-card {
@@ -832,6 +1081,11 @@ body {
   .monster-touch-controls {
     display: flex;
   }
+
+  .monster-stamina {
+    bottom: 18px;
+    width: min(220px, calc(100% - 150px));
+  }
 }
 
 @media (max-width: 600px) {
@@ -842,6 +1096,15 @@ body {
   .monster-game-title,
   .monster-key-count {
     font-size: 0.72rem;
+  }
+
+  .monster-stamina {
+    gap: 5px;
+    font-size: 0.55rem;
+  }
+
+  .monster-stamina-track {
+    height: 8px;
   }
 
   .monster-overlay {

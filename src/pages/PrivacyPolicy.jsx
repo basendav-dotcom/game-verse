@@ -3,7 +3,7 @@ import InfoPage from '../components/InfoPage'
 
 function PrivacyPolicy() {
   return (
-    <InfoPage label="Your privacy" title="Privacy Policy" updatedAt="October 11, 2026">
+    <InfoPage label="Your privacy" title="Privacy Policy" updatedAt="December 13, 2026">
       <p>
         This policy explains how GameVerse handles information when you visit
         this website. GameVerse is a browser-based game directory and does not
@@ -34,13 +34,26 @@ function PrivacyPolicy() {
         Their collection and use of information is governed by their own
         policies and settings.
       </p>
+      <p>
+        If you choose online co-op in Yellow Halls, your browser connects to
+        Supabase Realtime to exchange a room code, temporary player presence,
+        and gameplay data such as player positions and controls. Supabase may
+        receive technical information such as your IP address and browser
+        details. GameVerse does not require an account or save multiplayer
+        profiles or match history for this feature. See the{' '}
+        <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">
+          Supabase privacy policy
+        </a>{' '}
+        for information about its processing.
+      </p>
 
       <h2>Your choices</h2>
       <p>
         You can clear local storage and manage cookies through your browser
         settings. You can also choose not to use third-party games or services
         linked from the site. Blocking these technologies or requests may
-        affect how some parts of GameVerse work.
+        affect how some parts of GameVerse work. You can play Yellow Halls
+        solo instead of connecting to the online service.
       </p>
 
       <h2>Changes and contact</h2>

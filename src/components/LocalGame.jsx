@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import MonsterMaze from './MonsterMaze'
 import ExtraGames from './ExtraGames'
+
+const PoolroomsGame = lazy(() => import('./PoolroomsGame'))
 
 const gameShell = {
   minHeight: '100%',
@@ -147,6 +149,13 @@ function LocalGame({ type }) {
   if (type === 'neon-dodge') return <NeonDodge />
   if (type === 'memory-match') return <MemoryMatch />
   if (type === 'yellow-halls') return <MonsterMaze />
+  if (type === 'poolrooms') {
+    return (
+      <Suspense fallback={<div className="poolrooms-loading" role="status">Loading the Poolrooms…</div>}>
+        <PoolroomsGame />
+      </Suspense>
+    )
+  }
   if (type === 'orbit-tap') return <OrbitTap />
   return <ExtraGames type={type} />
 }

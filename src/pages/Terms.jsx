@@ -3,7 +3,7 @@ import InfoPage from '../components/InfoPage'
 
 function Terms() {
   return (
-    <InfoPage label="Please read" title="Terms of Use" updatedAt="October 11, 2026">
+    <InfoPage label="Please read" title="Terms of Use" updatedAt="December 13, 2026">
       <p>
         By accessing GameVerse, you agree to these terms. If you do not agree,
         please do not use the site.
@@ -23,6 +23,12 @@ function Terms() {
         have their own terms, privacy policies, age guidance, and availability.
         GameVerse does not control or guarantee third-party content, and your
         use of it is at your discretion.
+      </p>
+      <p>
+        Yellow Halls online co-op uses Supabase Realtime and depends on that
+        third-party service being available. Room codes are intended for
+        inviting people you choose; do not share personal or sensitive
+        information in a room.
       </p>
 
       <h2>Availability and warranties</h2>

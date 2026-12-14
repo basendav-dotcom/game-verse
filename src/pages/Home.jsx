@@ -1,6 +1,31 @@
 import { useState, useEffect } from 'react'
 import GameTile from '../components/GameTile'
 import { localGames } from '../data/localGames'
+import { getPlaygamaExportUrl } from '../utils/playgama'
+
+const POPULAR_GAME_IDS = new Set([
+  '120238', // Rainbow Friends. Survival
+  '115753', // Survival Sandbox for 99 Nights
+  '117343', // 99 Nights in the Forest. Horror Multiplayer
+  '121647', // Drive Quest
+  '97550', // Barry Prison: Parkour Escape!
+  '99437', // Weapon Upgrade
+  '116923', // Sniper Attack2
+  '123229', // The Tall Man
+  '115284', // Motorcycle Racer: Road Mayhem
+  '120301', // Escape Waves for Lucky Blocks
+  '121272', // Rolling Balls Sea Race
+  '99664', // Rooftop Run
+  '120333', // The Warlock's Prisoner
+  '122323', // Crash Test Simulator 3d
+  '113635', // MFPS:Military Combat
+  '121342', // Passenger City Taxi Game
+  '98059', // Climb Up!
+  'playhop-backrooms', // Exit the Backrooms
+  '110265', // Hazmob FPS: Online Shooter
+  '119203', // RIVALS FPS: Online Shooter
+  'playgama-donotsplash', // Don't Splash
+])
 
 function Home() {
   const [games, setGames] = useState([])
@@ -20,23 +45,34 @@ function Home() {
         
         // Extract and normalize Playgama games
         const pgGames = pgData.segments ? pgData.segments.flatMap(segment => segment.hits || []) : []
-        const normalizedPgGames = pgGames.slice(0, 45).map(g => ({
-          id: g.id,
+        const localGameIds = new Set(localGames.map(game => String(game.id)))
+        const normalizedPgGames = pgGames.filter(g => !localGameIds.has(String(g.id))).map(g => ({
+          id: String(g.id),
           title: g.title,
           image: g.images && g.images.length > 0 ? g.images[0] : 'https://via.placeholder.com/512x512?text=Game',
-          url: g.gameURL
+          url: g.gameURL || (g.slug ? getPlaygamaExportUrl(g.slug) : null),
+          gamePageUrl: g.playgamaGameUrl || null,
         }))
         
         // Extract and normalize GameDistribution games
         const normalizedGdGames = gdData.map(g => ({
-          id: g.Md5,
+          id: String(g.Md5),
           title: g.Title,
           image: g.Asset && g.Asset.length > 0 ? (g.Asset.find(a => a.includes('512x512')) || g.Asset[0]) : 'https://via.placeholder.com/512x512?text=Game',
           url: g.Url
         }))
 
         // Combine and interleave them
-        const displayGames = [...localGames]
+        const displayGames = [
+          ...localGames,
+          {
+            id: 'playgama-donotsplash',
+            title: "Don't Splash",
+            image: 'https://via.placeholder.com/512x512?text=Don%27t+Splash',
+            url: getPlaygamaExportUrl('donotsplash'),
+            gamePageUrl: 'https://playgama.com/game/donotsplash',
+          },
+        ]
         const maxLength = Math.max(normalizedPgGames.length, normalizedGdGames.length)
         for (let i = 0; i < maxLength; i++) {
           if (normalizedPgGames[i]) displayGames.push(normalizedPgGames[i])
@@ -69,10 +105,14 @@ function Home() {
     return '' // Default 1x1
   }
 
+  const filteredGames = games.filter(game => game.title.toLowerCase().includes(searchQuery.toLowerCase()))
+  const popularGames = filteredGames.filter(game => POPULAR_GAME_IDS.has(String(game.id)))
+  const remainingGames = filteredGames.filter(game => !POPULAR_GAME_IDS.has(String(game.id)))
+
   return (
-    <div className="page-container">
+    <div className="page-container game-wall-page">
       {/* Hero Mini-Header */}
-      <div style={{ textAlign: 'center', padding: '40px 24px 20px' }}>
+      <div className="game-wall-header">
         <h1 className="gradient-text" style={{ fontFamily: 'var(--font-heading)', fontSize: '2.5rem', fontWeight: 900, marginBottom: '8px' }}>
           Play Free Online Games
         </h1>
@@ -95,17 +135,33 @@ function Home() {
         </div>
       </div>
 
-      {/* Grid */}
+      {/* Popular Games */}
       {loading ? (
         <div className="spinner" />
       ) : (
-        <div className="game-grid">
-          {games
-            .filter(game => game.title.toLowerCase().includes(searchQuery.toLowerCase()))
-            .map((game, i) => (
-            <GameTile key={game.id} game={game} spanClass={getSpanClass(i)} />
-          ))}
-        </div>
+        <>
+          {popularGames.length > 0 && (
+            <section className="game-section popular-games-section">
+              <h2 className="game-section-title">POPULAR GAMES</h2>
+              <div className="game-grid">
+                {popularGames.map((game, i) => (
+                  <GameTile key={game.id} game={game} spanClass={getSpanClass(i)} />
+                ))}
+              </div>
+            </section>
+          )}
+
+          {remainingGames.length > 0 && (
+            <section className="game-section">
+              <h2 className="game-section-title">ALL GAMES</h2>
+              <div className="game-grid">
+                {remainingGames.map((game, i) => (
+                  <GameTile key={game.id} game={game} spanClass={getSpanClass(i)} />
+                ))}
+              </div>
+            </section>
+          )}
+        </>
       )}
     </div>
   )

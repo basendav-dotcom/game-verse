@@ -9,9 +9,14 @@ import PrivacyPolicy from './pages/PrivacyPolicy'
 import Terms from './pages/Terms'
 
 function App() {
+  const wallpaper = `${import.meta.env.BASE_URL}logo.png`
+
   return (
     <>
-      <div className="bg-mesh" />
+      <div
+        className="bg-mesh"
+        style={{ '--wallpaper-image': `url("${wallpaper}")` }}
+      />
       <Navbar />
       <main>
         <Routes>

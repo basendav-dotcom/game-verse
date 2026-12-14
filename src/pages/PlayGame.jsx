@@ -7,7 +7,7 @@ function PlayGame() {
   const { id } = useParams()
   const navigate = useNavigate()
   const [game, setGame] = useState(null)
-  const iframeRef = useRef(null)
+  const gameContainerRef = useRef(null)
 
   useEffect(() => {
     const localGame = localGames.find(item => item.id === id)
@@ -30,13 +30,14 @@ function PlayGame() {
   }, [id, navigate])
 
   const toggleFullscreen = () => {
-    if (!iframeRef.current) return
-    if (iframeRef.current.requestFullscreen) {
-      iframeRef.current.requestFullscreen()
-    } else if (iframeRef.current.webkitRequestFullscreen) { /* Safari */
-      iframeRef.current.webkitRequestFullscreen()
-    } else if (iframeRef.current.msRequestFullscreen) { /* IE11 */
-      iframeRef.current.msRequestFullscreen()
+    const element = gameContainerRef.current
+    if (!element) return
+    if (element.requestFullscreen) {
+      element.requestFullscreen()
+    } else if (element.webkitRequestFullscreen) { /* Safari */
+      element.webkitRequestFullscreen()
+    } else if (element.msRequestFullscreen) { /* IE11 */
+      element.msRequestFullscreen()
     }
   }
 
@@ -64,22 +65,36 @@ function PlayGame() {
           </h1>
         </div>
 
-        <button onClick={toggleFullscreen} className="btn-secondary" style={{ padding: '8px 16px', fontSize: '0.9rem' }}>
-          ⛶ Fullscreen
-        </button>
+        <div style={{ display: 'flex', gap: '8px' }}>
+          {!game.type && game.url && (
+            <a
+              href={game.gamePageUrl || game.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+              style={{ padding: '8px 16px', fontSize: '0.9rem', textDecoration: 'none' }}
+            >
+              ↗ Open Game Site
+            </a>
+          )}
+          <button onClick={toggleFullscreen} className="btn-secondary" style={{ padding: '8px 16px', fontSize: '0.9rem' }}>
+            ⛶ Fullscreen
+          </button>
+        </div>
       </div>
 
       {/* Game Iframe Container */}
-      <div style={{ flex: 1, position: 'relative', background: '#000' }}>
+      <div ref={gameContainerRef} style={{ flex: 1, position: 'relative', background: '#000' }}>
         {game.type ? (
           <LocalGame type={game.type} />
         ) : (
           <iframe
-            ref={iframeRef}
             src={game.url}
             title={game.title}
             style={{ width: '100%', height: '100%', border: 'none' }}
-            allow="autoplay; fullscreen; microphone"
+            allow="fullscreen; accelerometer; camera; clipboard-read; clipboard-write; screen-wake-lock; speaker-selection; web-share; geolocation; gyroscope; microphone; xr-spatial-tracking; autoplay; encrypted-media; picture-in-picture; payment; publickey-credentials-get; publickey-credentials-create; storage-access; attribution-reporting; browsing-topics"
+            referrerPolicy="origin"
+            allowFullScreen
           />
         )}
       </div>
